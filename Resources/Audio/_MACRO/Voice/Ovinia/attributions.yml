@@ -34,3 +34,8 @@
   copyright: "created by JarredGibb, Modified by 'Darklyac', the original audio was converted from WAV to OGG format"
   license: "CC0-1.0"
   source: "https://freesound.org/people/JarredGibb/sounds/233130/"
+
+- files: ["ovinia_ask.ogg, ovinia_exclaim.ogg, ovinia_say.ogg"]
+  copyright: "created by michaelperfect, Modified by 'crekulon', The original audio was modified heavily and converted from WAV to OGG format"
+  license: "CC0-1.0"
+  source: "https://freesound.org/people/michaelperfect/sounds/710300/"
