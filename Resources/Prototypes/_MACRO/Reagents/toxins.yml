@@ -16,8 +16,8 @@
             Poison: 1
       - !type:ModifyBleed
         amount: -2
-      - !type:AdjustReagent
-        reagent: Ethanol
+      - !type:AdjustReagent #shouldn't this use metabolites?
+        reagent: Methanol
         amount: 0.1
       - !type:GenericStatusEffect
         key: Adrenaline # This is half-ish strength epi
@@ -34,12 +34,15 @@
 - type: reagent
   id: Methanol #methanol, a toxin that makes you kinda drunk and blinds you
   name: reagent-name-methanol
-  parent: BaseAlcohol
   group: Toxins
+  slipData:
+    requiredSlipSpeed: 3.5
+  friction: 0.4
   desc: reagent-desc-methanol
   flavor: alcohol
   color: "#c1c7d3"
   physicalDesc: reagent-physical-desc-strong-smelling
+  evaporationSpeed: 0.3 #same as methylated blood
   metabolisms:
     Metabolites:
       metabolismRate: 0.1
@@ -47,7 +50,7 @@
       - !type:Drunk
         boozePower: 2
         conditions:
-        - !type:MetabolizerTypeCondition
+        - !type:MetabolizerTypeCondition #allulalo blood is made of this stuff
           type: [ Allulalo ]
           inverted: true
       - !type:HealthChange
