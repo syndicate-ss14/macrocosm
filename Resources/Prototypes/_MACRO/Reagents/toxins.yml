@@ -16,7 +16,7 @@
             Poison: 1
       - !type:ModifyBleed
         amount: -2
-      - !type:AdjustReagent #shouldn't this use metabolites?
+      - !type:AdjustReagent # shouldn't this use metabolites?
         reagent: Methanol
         amount: 0.1
       - !type:GenericStatusEffect
@@ -32,7 +32,7 @@
         type: Remove
 
 - type: reagent
-  id: Methanol #methanol, a toxin that makes you kinda drunk and blinds you
+  id: Methanol # methanol, a toxin that makes you kinda drunk and blinds you
   name: reagent-name-methanol
   group: Toxins
   slipData:
@@ -42,7 +42,7 @@
   flavor: alcohol
   color: "#c1c7d3"
   physicalDesc: reagent-physical-desc-strong-smelling
-  evaporationSpeed: 0.3 #same as methylated blood
+  evaporationSpeed: 0.3 # same as methylated blood
   metabolisms:
     Metabolites:
       metabolismRate: 0.1
@@ -50,13 +50,13 @@
       - !type:Drunk
         boozePower: 2
         conditions:
-        - !type:MetabolizerTypeCondition #allulalo blood is made of this stuff
+        - !type:MetabolizerTypeCondition # allulalo blood is made of this stuff
           type: [ Allulalo ]
           inverted: true
       - !type:HealthChange
         damage:
           types:
-            Poison: 0.1 #same as ethanol, with no ReagentCondition
+            Poison: 0.1 # same as ethanol, with no ReagentCondition
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Allulalo, Vox ]

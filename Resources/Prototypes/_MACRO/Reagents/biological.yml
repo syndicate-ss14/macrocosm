@@ -67,8 +67,8 @@
   physicalDesc: reagent-physical-desc-thin
   flavor: allulalo
   color: "#c1c7d3"
-  evaporationSpeed: 0.3 #same as water
-  metabolisms: #methanol is now real
+  evaporationSpeed: 0.3 # same as water
+  metabolisms: # methanol is now real
     Bloodstream:
       metabolites:
         Methanol: 0.4
