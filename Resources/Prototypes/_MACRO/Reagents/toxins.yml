@@ -18,6 +18,7 @@
         amount: -2
       - !type:AdjustReagent # shouldn't this use metabolites?
         reagent: Methanol
+      #  reagent: Ethanol
         amount: 0.1
       - !type:GenericStatusEffect
         key: Adrenaline # This is half-ish strength epi

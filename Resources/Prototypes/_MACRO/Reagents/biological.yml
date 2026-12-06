@@ -71,9 +71,11 @@
   metabolisms: # methanol is now real
     Bloodstream:
       metabolites:
+        #Ethanol: 1
         Methanol: 0.4
     Digestion:
       metabolites:
+        #Ethanol: 1
         Methanol: 0.4
       effects:
       - !type:Satiate
