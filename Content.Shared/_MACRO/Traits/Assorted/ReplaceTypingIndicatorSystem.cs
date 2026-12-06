@@ -9,6 +9,6 @@ public sealed partial class ReplaceTypingIndicatorSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnMapInit(Entity<ReplaceTypingIndicatorComponent> ent, ref MapInitEvent args)
     {
-        _typingIndicator.SetIndicatorPrototype(ent, ent.Comp.TypingIndicatorPrototype);
+        _typingIndicator.SetIndicatorPrototype(ent.Owner, ent.Comp.TypingIndicatorPrototype);
     }
 }

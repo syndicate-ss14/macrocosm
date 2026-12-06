@@ -107,7 +107,6 @@ public sealed partial class WantedListUiFragment : BoxContainer
             ? Loc.GetString(record.TargetInfo.SpeciesAffix, ("species", record.TargetInfo.Species)).ToLower()
             : record.TargetInfo.Species.ToLower();
         // MACRO End
-
         TargetSpecies.SetMessage(GetLoc(
             "wanted-list-species-label",
             ("species", species) // MACRO - Add affix to wanted list cart

@@ -4,12 +4,12 @@ namespace Content.Shared.Chat.TypingIndicator;
 
 public abstract partial class SharedTypingIndicatorSystem
 {
-    public void SetIndicatorPrototype(EntityUid uid, ProtoId<TypingIndicatorPrototype> proto, TypingIndicatorComponent? component = null)
+    public void SetIndicatorPrototype(Entity<TypingIndicatorComponent?> ent, ProtoId<TypingIndicatorPrototype> proto)
     {
-        if (!Resolve(uid, ref component, false))
+        if (!Resolve(ent, ref ent.Comp, false))
             return;
 
-        component.TypingIndicatorPrototype = proto;
-        Dirty(uid, component);
+        ent.Comp.TypingIndicatorPrototype = proto;
+        Dirty(ent, ent.Comp);
     }
 }
