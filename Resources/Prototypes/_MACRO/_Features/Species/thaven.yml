@@ -1,0 +1,12 @@
+- type: !PartialOnly species
+  id: Thaven
+  roundStart: &speciesEnabled false # Set this to "true" to enable.
+
+- type: !PartialOnly guideEntry
+  id: Thaven
+  showInGuidebook: *speciesEnabled
+  includeAsChild: *speciesEnabled
+
+- type: !PartialOnly metabolizerType
+  id: Thaven
+  showInGuidebook: *speciesEnabled
