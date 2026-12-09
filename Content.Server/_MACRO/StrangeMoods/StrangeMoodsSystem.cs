@@ -23,7 +23,6 @@ public sealed partial class StrangeMoodsSystem : SharedStrangeMoodsSystem
     [Dependency] private IChatManager _chat = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IRobustRandom _random = default!;
-    [Dependency] private ISerializationManager _serialization = default!;
     [Dependency] private ActionsSystem _actions = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private UserInterfaceSystem _bui = default!;
@@ -51,7 +50,7 @@ public sealed partial class StrangeMoodsSystem : SharedStrangeMoodsSystem
 
         if (_proto.TryIndex(ent.Comp.StrangeMoodPrototype, out var moodProto))
         {
-            _serialization.CopyTo(moodProto, ref mood, notNullableOverride: true);
+            mood = CopyMood(moodProto);
 
             // Add any required components
             if (moodProto.Components is { } components)
@@ -296,8 +295,7 @@ public sealed partial class StrangeMoodsSystem : SharedStrangeMoodsSystem
     /// </summary>
     public StrangeMood RollMood(StrangeMoodPrototype proto)
     {
-        var mood = new StrangeMood();
-        _serialization.CopyTo(proto, ref mood, notNullableOverride: true);
+        var mood = CopyMood(proto);
         var alreadyChosen = new HashSet<ProtoId<StrangeMoodPrototype>>();
 
         foreach (var (name, datasetId) in proto.MoodVarDatasets)
@@ -465,8 +463,7 @@ public sealed partial class StrangeMoodsSystem : SharedStrangeMoodsSystem
     /// </summary>
     private bool TryAddSharedMood(SharedMood sharedMood, List<StrangeMood>? newMoods = null, bool checkConflicts = true, bool notify = true)
     {
-        var mood = new SharedMood();
-        _serialization.CopyTo(sharedMood, ref mood, notNullableOverride: true);
+        var mood = CopyMood(sharedMood);
 
         if (newMoods == null)
         {
@@ -547,5 +544,41 @@ public sealed partial class StrangeMoodsSystem : SharedStrangeMoodsSystem
         return _sharedMoods.Any(mood => mood.UniqueId == id);
     }
 
+    #endregion
+    #region Mood-copying helper functions
+    private StrangeMood CopyMood(StrangeMood mood)
+    {
+        return new StrangeMood
+        {
+            Conflicts = mood.Conflicts,
+            MoodDesc = mood.MoodDesc,
+            MoodName = mood.MoodName,
+            MoodVars = mood.MoodVars,
+            ProtoId = mood.ProtoId
+        };
+    }
+    private StrangeMoodDefinition CopyMood(StrangeMoodDefinition mood)
+    {
+        return new StrangeMoodDefinition
+        {
+            ActionViewMoods = mood.ActionViewMoods,
+            Datasets = mood.Datasets,
+            Moods = mood.Moods,
+            MoodsChangedColor = mood.MoodsChangedColor,
+            MoodsChangedMessage = mood.MoodsChangedMessage,
+            MoodsChangedSound = mood.MoodsChangedSound,
+            SharedMoodPrototype = mood.SharedMoodPrototype
+        };
+    }
+    private SharedMood CopyMood(SharedMood mood)
+    {
+        return new SharedMood
+        {
+            Moods = mood.Moods,
+            Count = mood.Count,
+            Dataset = mood.Dataset,
+            UniqueId = mood.UniqueId
+        };
+    }
     #endregion
 }
