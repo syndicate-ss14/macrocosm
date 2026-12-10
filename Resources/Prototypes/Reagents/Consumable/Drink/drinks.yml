@@ -476,7 +476,8 @@
         ratios:
           Ammonia: 1.0
           WaterVapor: -1.0
-      - !type:SatiateThirst # thaven breathing water vapor get thirsty slower
+      - !type:Satiate # thaven breathing water vapor get thirsty slower
+        satiationType: Thirst
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Thaven ]
