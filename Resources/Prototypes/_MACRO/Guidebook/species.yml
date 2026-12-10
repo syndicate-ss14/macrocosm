@@ -42,6 +42,11 @@
   text: "/ServerInfo/_MACRO/Guidebook/Mobs/Ovinia.xml"
 
 - type: guideEntry
+  id: Thaven
+  name: species-name-thaven
+  text: "/ServerInfo/_MACRO/Guidebook/Mobs/Thaven.xml"
+
+- type: guideEntry
   id: Ungu
   name: species-name-ungu
   text: "/ServerInfo/_MACRO/Guidebook/Mobs/Ungu.xml"

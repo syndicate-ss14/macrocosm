@@ -19,7 +19,8 @@
   # Above "Reptilian"
   - !Index:5 Ovinia
   # Above "Vox"
-  - !Index:7 Ungu
+  - !Index:7 Thaven
+  - !Index:8 Ungu
 
 # If you are enabling or disabling certain species from the guidebook, you should probably add
 # the "doll" entity preview of the species to the guidebook entry at this location:

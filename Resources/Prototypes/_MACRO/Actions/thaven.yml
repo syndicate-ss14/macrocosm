@@ -1,0 +1,14 @@
+- type: entity
+  parent: BaseMentalAction
+  id: ActionViewMoods
+  name: View Moods
+  description: View your current moods.
+  components:
+  - type: Action
+    useDelay: 0.5
+  - type: Sprite
+    sprite: Interface/Actions/actions_borg.rsi
+    layers:
+    - state: state-laws
+  - type: InstantAction
+    event: !type:ToggleMoodsScreenEvent

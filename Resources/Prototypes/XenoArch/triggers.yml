@@ -320,7 +320,11 @@
     - ZombieBlood
     - Sap
     - SulfurBlood
-    - BloodKodepiia # macro add
+    #MACRO below
+    - ShimmeringBlood
+    - GrayBlood
+    - BloodAllulalo
+    - BloodKodepiia
 
 - type: entity
   parent: BaseXenoArtifactTrigger
