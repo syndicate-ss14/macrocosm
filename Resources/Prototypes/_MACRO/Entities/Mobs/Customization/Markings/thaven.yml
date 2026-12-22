@@ -73,8 +73,7 @@
   sprites:
   - sprite: _MACRO/Mobs/Customization/Thaven/chest.rsi
     state: spinechill
-  shaders:
-    spinechill: unshaded
+    shader: unshaded
 
 - type: marking
   id: ThavenSpines
