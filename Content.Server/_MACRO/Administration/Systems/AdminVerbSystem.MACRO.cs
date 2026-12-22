@@ -11,6 +11,7 @@ namespace Content.Server.Administration.Systems;
 public sealed partial class AdminVerbSystem
 {
     [Dependency] private StrangeMoodsSystem _moods = default!; // MACRO
+    [Dependency] private IRobustRandom _random = default!;
 
     private void AddMACROVerbs(GetVerbsEvent<Verb> args)
     {
