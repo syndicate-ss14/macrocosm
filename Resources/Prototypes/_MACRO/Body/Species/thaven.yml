@@ -164,6 +164,10 @@
         Blunt: 0
   - type: StaminaDamageOnHit
     damage: 18
+  - type: CreamPied
+    sprite:
+      sprite: _MACRO/Effects/creampie.rsi
+      state: creampie_thaven
 
 - type: entity
   parent: OrganBase

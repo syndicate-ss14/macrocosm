@@ -7,32 +7,37 @@ using Robust.Shared.Random; // macro
 
 namespace Content.Server.StationEvents.Events;
 
+/// <summary>
+/// Handler for events that alter the laws of silicon entities (e.g. cyborgs, AI) on the affected station.
+/// </summary>
+/// <seealso cref="IonStormRuleComponent"/>
 public sealed partial class IonStormRule : StationEventSystem<IonStormRuleComponent>
 {
     // [Dependency] private IonStormSystem _ionStorm = default!; // macro remove
     [Dependency] private IRobustRandom _random = default!; // macro
 
-    protected override void Started(EntityUid uid, IonStormRuleComponent comp, GameRuleComponent gameRule, GameRuleStartedEvent args)
+    protected override void Started(Entity<IonStormRuleComponent, GameRuleComponent> ent, ref GameRuleStartedEvent args)
     {
-        base.Started(uid, comp, gameRule, args);
+        base.Started(ent, ref args);
 
-        if (!TryGetRandomStation(out var chosenStation))
+        if (!Station.TryGetRandomStation<StationEventEligibleComponent>(out var chosenStation))
             return;
 
         // begin macro edit
         // var query = EntityQueryEnumerator<SiliconLawBoundComponent, TransformComponent, IonStormTargetComponent>();
+        //while (query.MoveNext(out var borgUid, out var lawBound, out var xform, out var target))
         var query = EntityQueryEnumerator<IonStormTargetComponent, TransformComponent>();
-        while (query.MoveNext(out var ent, out var target, out var xform))
+        while (query.MoveNext(out var borgUid, out var target, out var xform))
         // end macro edit
         {
             // only affect law holders on the station, and check random chance (macro edit)
-            if (CompOrNull<StationMemberComponent>(xform.GridUid)?.Station != chosenStation ||
+            if (CompOrNull<StationMemberComponent>(xform.GridUid)?.Station != chosenStation.Value.Owner ||
                 !_random.Prob(target.Chance)) // macro
                 continue;
             // begin macro edit again
             var ev = new IonStormEvent();
-            RaiseLocalEvent(ent, ref ev);
-            //     _ionStorm.IonStormTarget((ent, lawBound, target)); // end macro
+            RaiseLocalEvent(borgUid, ref ev);
+            //     _ionStorm.IonStormTarget((borgUid, lawBound, target)); // end macro
         }
     }
 }
