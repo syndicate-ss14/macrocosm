@@ -16,8 +16,9 @@
             Poison: 1
       - !type:ModifyBleed
         amount: -2
-      - !type:AdjustReagent
-        reagent: Ethanol
+      - !type:AdjustReagent # shouldn't this use metabolites?
+        reagent: Methanol
+      #  reagent: Ethanol
         amount: 0.1
       - !type:GenericStatusEffect
         key: Adrenaline # This is half-ish strength epi
@@ -30,3 +31,41 @@
       - !type:ModifyKnockdown
         time: 0.5
         type: Remove
+
+- type: reagent
+  id: Methanol # methanol, a toxin that makes you kinda drunk and blinds you
+  name: reagent-name-methanol
+  group: Toxins
+  slipData:
+    requiredSlipSpeed: 3.5
+  friction: 0.4
+  desc: reagent-desc-methanol
+  flavor: alcohol
+  color: "#c1c7d3"
+  physicalDesc: reagent-physical-desc-strong-smelling
+  evaporationSpeed: 0.3 # same as methylated blood
+  metabolisms:
+    Metabolites:
+      metabolismRate: 0.1
+      effects:
+      - !type:Drunk
+        boozePower: 2
+        conditions:
+        - !type:MetabolizerTypeCondition # allulalo blood is made of this stuff
+          type: [ Allulalo ]
+          inverted: true
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 0.1 # same as ethanol, with no ReagentCondition
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Allulalo, Vox ]
+          inverted: true
+      - !type:EyeDamage
+        amount: 1
+        probability: 0.035
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Allulalo, Vox ]
+          inverted: true

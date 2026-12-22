@@ -188,6 +188,11 @@
           inverted: true
       - !type:Drunk
         boozePower: 2
+      - !type:AdjustReagent # macrocosm
+        probability: 0.25
+        reagent: Methanol
+        amount: -1
+
 
 - type: reagent
   id: Gin
