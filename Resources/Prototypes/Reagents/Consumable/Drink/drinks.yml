@@ -468,7 +468,7 @@
       - !type:Oxygenate # for decapoids.
         conditions:
         - !type:MetabolizerTypeCondition
-          type: [ Decapoid ]
+          type: [ Decapoid, Thaven ]
       - !type:ModifyLungGas
         conditions:
         - !type:MetabolizerTypeCondition
@@ -476,6 +476,12 @@
         ratios:
           Ammonia: 1.0
           WaterVapor: -1.0
+      - !type:Satiate # thaven breathing water vapor get thirsty slower
+        satiationType: Thirst
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Thaven ]
+        factor: 0.1
       - !type:PopupMessage # for apids. they're bees, they get calm if you smoke 'em
         conditions:
         - !type:ReagentCondition
